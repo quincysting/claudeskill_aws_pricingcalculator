@@ -7,7 +7,10 @@ without depending on how the local Python install handles CA certificates.
 """
 
 import functools
+import gzip
+import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -25,6 +28,7 @@ SAVE_API = "https://dnd5zrqcec4or.cloudfront.net/Prod/v2/saveAs"
 GET_ESTIMATE_API = "https://d3knqfixx3sbls.cloudfront.net/{key}"
 CALCULATOR_URL = "https://calculator.aws/#/estimate?id={key}"
 PRICING_BASE = "https://calculator.aws/"  # + mappingDefinitionURL from a service definition
+LOCATIONS_URL = "https://b0.p.awsstatic.com/locations/1.0/aws/current/locations.json"  # region code -> pricing name
 
 # ---------------------------------------------------------------------------
 # Region Mapping
@@ -78,6 +82,23 @@ def make_uuid():
     return str(uuid.uuid4())
 
 
+_ID_NAMESPACE = uuid.UUID("6f1c2b1e-7c55-4d0e-9a53-6b0f3c1d2a77")
+
+
+def service_fingerprint(svc: dict) -> str:
+    """Hash of what a service's price depends on: a priced.json made for another
+    configuration (an edited spec, a different estimate) doesn't match."""
+    def keep(s: dict) -> dict:
+        return {k: s.get(k) for k in ("serviceCode", "region", "estimateFor", "calculationComponents")}
+    data = {**keep(svc), "subServices": [keep(s) for s in svc.get("subServices") or []]}
+    return hashlib.sha256(json.dumps(data, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def stable_uuid(*parts) -> str:
+    """UUID derived from `parts`: the same spec always builds the same estimate ids."""
+    return str(uuid.uuid5(_ID_NAMESPACE, json.dumps(parts, sort_keys=True, default=str)))
+
+
 def _curl(url, args=(), data=None, timeout=60):
     """Run curl, fail on transport errors and non-2xx status. Returns body text."""
     cmd = ["curl", "-sS", "-L", "--compressed", "-w", "\n%{http_code}", *args, url]
@@ -98,9 +119,35 @@ def _curl(url, args=(), data=None, timeout=60):
     return body
 
 
+FETCHED = {}  # url -> sha256 of the body used this run (provenance for calc_price.py output)
+
+
+def _snapshot_path(url):
+    snap = os.environ.get("CALC_SNAPSHOT")
+    return Path(snap) / (hashlib.sha256(url.encode()).hexdigest()[:40] + ".json.gz") if snap else None
+
+
 def curl_get(url, timeout=60):
-    """GET a JSON document."""
-    return json.loads(_curl(url, timeout=timeout))
+    """GET a JSON document.
+
+    CALC_SNAPSHOT=<dir>: reuse responses stored there and store new ones (pins prices).
+    CALC_OFFLINE=1: never touch the network; anything not in the snapshot is an error."""
+    path = _snapshot_path(url)
+    if path and path.exists():
+        body = gzip.decompress(path.read_bytes()).decode("utf-8")
+    elif os.environ.get("CALC_OFFLINE"):
+        raise RuntimeError(f"CALC_OFFLINE is set and {url} is not in the snapshot {os.environ.get('CALC_SNAPSHOT')}")
+    else:
+        body = _curl(url, timeout=timeout)
+        if path:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_suffix(f".{os.getpid()}.tmp")  # write then rename: no half-written files
+            tmp.write_bytes(gzip.compress(body.encode("utf-8"), mtime=0))  # mtime=0: same bytes every time
+            os.replace(tmp, path)
+            with open(path.parent / "index.tsv", "a", encoding="utf-8") as f:
+                f.write(f"{path.name}\t{url}\n")
+    FETCHED[url] = hashlib.sha256(body.encode("utf-8")).hexdigest()
+    return json.loads(body)
 
 
 def curl_post(url, data, timeout=60):
@@ -125,6 +172,12 @@ def load_manifest():
 def load_service(code):
     """Fetch a service definition (cached per process)."""
     return curl_get(SERVICE_DEF_URL.format(code=code))
+
+
+@functools.lru_cache(maxsize=None)
+def load_locations():
+    """The calculator's region list: {pricing name: {"code", "name", "label", ...}}."""
+    return curl_get(LOCATIONS_URL)
 
 
 @functools.lru_cache(maxsize=None)

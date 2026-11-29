@@ -12,6 +12,39 @@ CloudFront endpoints; the scripts call them through `curl`.
 | Load saved estimate | `GET https://d3knqfixx3sbls.cloudfront.net/{savedKey}` |
 | View in browser | `https://calculator.aws/#/estimate?id={savedKey}` |
 | Table pricing combinations | `GET https://calculator.aws/pricing/2.0/meteredUnitMaps/{dir}/USD/current/{mapping}/{Location}/primary-selector-aggregations.json` (gzip) |
+| Price file (per mapping) | `GET https://calculator.aws/` + `mappingDefinitionURL` with `[currency]` = `USD` (`calc_price.py`) |
+| Region list | `GET https://b0.p.awsstatic.com/locations/1.0/aws/current/locations.json` (code → pricing name, e.g. `eu-west-1` → `EU (Ireland)`) |
+| EC2 instance prices | `GET https://calculator.aws/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-calc/{Location}/primary-selector-aggregations.json`, then `.../{TermType}/{Tenancy}/{Operating System}/{Pre Installed S/W}/{License Model}[/{Lease}/{Purchase}/{Offering}]/{Current Generation}/index.json` |
+| EC2 Savings Plans rates | `GET https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/computesavingsplan/USD/current/compute-instance-savings-plan-ec2-calc/{instance type}/{Location}/{Operating System}/{Pre Installed S/W}/{Tenancy}/index.json` |
+| Table (PLC 2.0) metadata | `GET https://calculator.aws/` + a `.../metadata.json` `mappingDefinitionURL` (manifest, selectors, locations) |
+| Table prices | `GET https://calculator.aws/pricing/2.0/meteredUnitMaps/{serviceId}/USD/current/{source}/{Location}/primary-selector-aggregations.json`, then `.../{selector values...}/index.json` (encodeURI, `+` as `%2B`) |
+
+Hosts to allow through a proxy: `d1qsjq9pzbk1k6.cloudfront.net`, `calculator.aws`,
+`b0.p.awsstatic.com`, and for saving `dnd5zrqcec4or.cloudfront.net`, `d3knqfixx3sbls.cloudfront.net`.
+
+## EC2, data transfer and table pricing (what calc_price.py reads)
+
+- **EC2**: the On-Demand and Reserved rates per instance type come from the `ec2-calc`
+  index files for the saved OS (`linux` → `Linux`/`NA`, `windows-std` → `Windows`/`SQL Std`,
+  ...) and tenancy; Reserved files only for the saved term and payment. Savings Plans use the
+  per-instance file above (`"ComputeSavingsPlans 1 year No Upfront"` etc.).
+- **Data transfer** (`dataTransferV2`): the regional `datatransfer-calc.json` entries
+  (`DataTransfer External Outbound ...`, `InterRegion Outbound to ...`, `IntraRegion`) become
+  tier tables per (source, destination); a pair without its own price uses the region's
+  most common one; intra-region is billed both ways. Saved entries:
+  `{"entryType", "value", "unit": "gb_month"|"tb_month", "toRegion"|"fromRegion"}`, with
+  `"External"` for the internet and `"External-5G-Carrier"` for carrier.
+- **Tables** (`columnFormIPM`): the saved row picks an aggregation entry (exact, else
+  best match; a best match that changes a chosen value is "Invalid Selection" = `inError`),
+  then its `index.json` units are filtered by the row and priced as Reserved / Savings Plan
+  / Hourly / Monthly. A cell without `selectorId` (utilization) is saved under `"undefined"`.
+
+## Price files
+
+`{"manifest": {"hawkFilePublicationDate", ...}, "regions": {"<Location>": {"<metered unit>":
+{"price": "<string>"}}}}`. Entries under `Any`, `any`, `""`, `all`, `All`, `All regions` are
+global: the calculator merges them into every regional entry (regional prices win).
+Services with `disableRegionSupport` fall back to the global entry.
 
 Unknown service codes return **403** (S3 AccessDenied XML), not 404.
 

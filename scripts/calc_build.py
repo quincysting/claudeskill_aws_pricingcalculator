@@ -39,16 +39,17 @@ Usage:
 
 import argparse
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 try:
-    from calc_utils import console_safe, iter_services, load_service, make_uuid, read_json, region_name
+    from calc_utils import console_safe, iter_services, load_service, read_json, region_name, stable_uuid
     from calc_validate import get_template, is_group, report, validate_estimate
 except ImportError:
     sys.path.insert(0, str(Path(__file__).parent))
-    from calc_utils import console_safe, iter_services, load_service, make_uuid, read_json, region_name
+    from calc_utils import console_safe, iter_services, load_service, read_json, region_name, stable_uuid
     from calc_validate import get_template, is_group, report, validate_estimate
 
 
@@ -94,13 +95,16 @@ def _total(services: dict, groups: dict) -> dict:
     return {k: round(sum(c.get(k, 0) for c in items), 2) for k in ("monthly", "upfront")}
 
 
-def build_node(spec: dict) -> tuple[dict, dict]:
-    """Build services + nested groups for the estimate root or one group."""
-    services = {f"{s['serviceCode']}-{make_uuid()}": build_service(s) for s in spec.get("services", [])}
+def build_node(spec: dict, path: tuple = ()) -> tuple[dict, dict]:
+    """Build services + nested groups for the estimate root or one group.
+    Ids come from each entry's position, so the same spec always builds the same estimate and
+    editing a value keeps the ids (versions of an estimate diff cleanly)."""
+    services = {f"{s['serviceCode']}-{stable_uuid('service', path, i, s['serviceCode'])}": build_service(s)
+                for i, s in enumerate(spec.get("services", []))}
     groups = {}
-    for g in spec.get("groups", []):
-        g_services, g_groups = build_node(g)
-        groups[f"grp-{make_uuid()}"] = {
+    for i, g in enumerate(spec.get("groups", [])):
+        g_services, g_groups = build_node(g, path + (i,))
+        groups[f"grp-{stable_uuid('group', path, i, g.get('name'))}"] = {
             "name": g["name"],
             "services": g_services,
             "groups": g_groups,
@@ -122,10 +126,17 @@ def build_estimate(spec: dict) -> dict:
         "metaData": {
             "locale": "en_US",
             "currency": "USD",
-            "createdOn": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+            "createdOn": created_on(),
             "source": "calculator-platform",
         },
     }
+
+
+def created_on() -> str:
+    """Build time, or SOURCE_DATE_EPOCH when set (reproducible builds: byte-identical output)."""
+    epoch = os.environ.get("SOURCE_DATE_EPOCH")
+    when = datetime.fromtimestamp(int(epoch), timezone.utc) if epoch else datetime.now(timezone.utc)
+    return when.strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
 
 def print_summary(estimate: dict) -> None:

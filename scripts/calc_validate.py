@@ -43,7 +43,7 @@ NON_INPUT_SUBTYPES = {"alert", "headerText", "bodyText", "condition"}
 INSTANCE_PLACEHOLDER = "SET-INSTANCE-TYPE"  # skeleton value that validation rejects
 # EC2 inputs that leave the service at $0 when missing, though not flagged required
 ESSENTIAL_SUBTYPES = {"ec2InstanceSearch", "workload", "ec2AdvPricingStrategyV2"}
-INSTANCE_TYPE_RE = re.compile(r"^[a-z][a-z0-9-]*\.[a-z0-9]+$")
+INSTANCE_TYPE_RE = re.compile(r"^[a-z][a-z0-9-]*(\.[a-z0-9-]+)?$")  # m5.xlarge, c7a.metal-48xl; hosts: m5
 # EC2 on-demand utilization units (calculator bundle) and their maximum values
 UTILIZATION_LIMITS = {"%Utilized/Month": 100, "Hours/Day": 24, "Hours/Week": 168, "Hours/Month": 730}
 # EC2 Savings Plans / Reserved Instances, as the calculator UI saves them (captured 2026-11-08):
@@ -286,6 +286,25 @@ def eval_display_if(cond: Any, cc: dict, inputs: dict) -> bool | None:
 # ---------------------------------------------------------------------------
 # Component checks
 # ---------------------------------------------------------------------------
+def _workload_ok(value) -> bool:
+    """EC2 workload shapes the calculator saves: a constant count, or daily rows / a weekly
+    or monthly peak, each field as the calculator writes it."""
+    if not isinstance(value, dict):
+        return False
+    kind, data = value.get("workloadType"), value.get("data")
+    if kind == "consistent":
+        return _is_number(data)
+    if kind == "daily":
+        return isinstance(data, list) and bool(data) and all(
+            isinstance(r, dict) and isinstance(r.get("days"), list) and
+            all(_is_number(r.get(k)) for k in ("baseline", "peak", "hours", "minutes")) for r in data)
+    if kind in ("weekly", "monthly"):
+        return isinstance(data, dict) and all(
+            isinstance(data.get(k), dict) and _is_number(data[k].get("value"))
+            for k in ("baseline", "peak", "days", "hours", "minutes"))
+    return False
+
+
 def _is_number(v: Any) -> bool:
     if isinstance(v, bool):
         return False
@@ -428,10 +447,10 @@ def check_component(comp: dict, entry: Any, where: str) -> list[Issue]:
     if st == "ec2InstanceSearch" and not (isinstance(value, str) and INSTANCE_TYPE_RE.match(value)):
         issues.append(Issue("error", where, f'value must be an instance type such as "m5.xlarge", got {value!r}'))
 
-    if st == "workload" and not (isinstance(value, dict) and value.get("workloadType") and
-                                 _is_number(value.get("data"))):
+    if st == "workload" and not _workload_ok(value):
         issues.append(Issue("error", where,
-                            'value must look like {"workloadType": "consistent", "data": "<instance count>"}'))
+                            'value must look like {"workloadType": "consistent", "data": "<instance count>"} '
+                            '(or a daily/weekly/monthly workload as the calculator saves it)'))
 
     return issues
 

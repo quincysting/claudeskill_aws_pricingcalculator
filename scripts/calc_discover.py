@@ -139,14 +139,17 @@ def print_service(info: dict) -> None:
                     print(f"        {label}: {opts}")
 
 
-def skeleton(info: dict, region: str) -> dict:
+def skeleton(info: dict, region: str, template_id: str | None = None,
+             sub_services: list | None = None) -> dict:
     """Spec stub: every input visible with default settings, set to its UI default.
 
     Inputs left out of calculationComponents load as 0, so the stub spells them all out.
+    `template_id` picks a template (estimateFor) other than the first; for a group,
+    `sub_services` picks sub-services other than its defaults.
     """
     if info.get("group"):
         subs = []
-        for code in info["defaultSubServices"]:
+        for code in sub_services or info["defaultSubServices"]:
             try:
                 sub = skeleton(discover_service(code), region)
             except Exception as e:  # e.g. a listed sub-service whose definition 403s
@@ -155,8 +158,11 @@ def skeleton(info: dict, region: str) -> dict:
             sub.pop("region")  # inherited from the group
             subs.append(sub)
         return {"serviceCode": info["serviceCode"], "region": region, "subServices": subs}
-    t = get_template(load_service(info["serviceCode"]))
+    t = get_template(load_service(info["serviceCode"]), template_id)
     if t is None:
+        if template_id is not None:
+            raise ValueError(f"{info['serviceCode']} has no template {template_id!r}; see calc_discover.py "
+                             f"{info['serviceCode']} for its estimateFor values")
         print(f"WARNING: {info['serviceCode']} has no configurable template")
         return {"serviceCode": info["serviceCode"], "region": region, "calculationComponents": {}}
     pairs = template_inputs(t)
@@ -169,8 +175,10 @@ def skeleton(info: dict, region: str) -> dict:
                 defaults[comp["id"]] = row
     # Judge visibility against the complete default configuration, not a partial one.
     cc = {cid: d for cid, d in defaults.items() if visibility(*inputs[cid], defaults, inputs) is not False}
-    return {"serviceCode": info["serviceCode"], "region": region, "monthlyCost": 0,
-            "calculationComponents": cc}
+    out = {"serviceCode": info["serviceCode"], "region": region, "monthlyCost": 0, "calculationComponents": cc}
+    if template_id is not None:
+        out["estimateFor"] = template_id
+    return out
 
 
 def list_services(keyword: str | None) -> None:
@@ -191,6 +199,8 @@ def main() -> None:
     parser.add_argument("--schema", help="Save the discovered schema as JSON")
     parser.add_argument("--skeleton", help="Write a spec stub with calculator defaults")
     parser.add_argument("--region", default="us-east-1", help="Region for --skeleton")
+    parser.add_argument("--template", help="estimateFor of the template to use for --skeleton (default: the first)")
+    parser.add_argument("--sub-services", help="comma-separated sub-service codes for a group --skeleton")
     args = parser.parse_args()
     console_safe()
 
@@ -217,7 +227,9 @@ def main() -> None:
         print(f"\nSchema saved to: {args.schema}")
     if args.skeleton and infos:
         spec = {"name": "Estimate", "groups": [
-            {"name": "Default", "services": [skeleton(i, args.region) for i in infos.values()]}]}
+            {"name": "Default", "services": [
+                skeleton(i, args.region, args.template,
+                         args.sub_services.split(",") if args.sub_services else None) for i in infos.values()]}]}
         with open(args.skeleton, "w", encoding="utf-8") as f:
             json.dump(spec, f, indent=2)
         print(f"\nSkeleton spec saved to: {args.skeleton}")

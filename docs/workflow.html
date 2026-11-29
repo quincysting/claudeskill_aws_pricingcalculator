@@ -56,113 +56,136 @@
 <body>
   <div class="frame">
     <p class="eyebrow">Swimlane · aws-pricing-calculator skill</p>
-    <h1>From an architecture brief to a calculator link</h1>
+    <h1>From an architecture brief to a verified calculator link</h1>
 
-    <svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="skill-workflow-title skill-workflow-desc">
+    <svg viewBox="0 0 1000 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="skill-workflow-title skill-workflow-desc">
       <title id="skill-workflow-title">How the aws-pricing-calculator skill builds an estimate</title>
-      <desc id="skill-workflow-desc">Swimlane showing the skill writing a spec, building and validating it against the calculator's live service schemas, and saving it to a shareable calculator link.</desc>
+      <desc id="skill-workflow-desc">Swimlane: the skill writes a spec, builds and validates it against the calculator's live service schemas, prices it with a port of the calculator's own engine on AWS's live price files, checks the prices live again before saving, saves it to a shareable calculator link, then reads the stored copy back and re-prices it.</desc>
       <defs>
         <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
         <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#eb6c36"/></marker>
-        <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
       </defs>
 
       <rect width="100%" height="100%" fill="#f5f5f5"/>
 
       <!-- Lane dividers -->
-      <line x1="40" y1="40" x2="920" y2="40" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
-      <line x1="40" y1="176" x2="920" y2="176" stroke="rgba(45,49,66,0.10)" stroke-width="1"/>
-      <line x1="40" y1="280" x2="920" y2="280" stroke="rgba(45,49,66,0.10)" stroke-width="1"/>
-      <line x1="40" y1="384" x2="920" y2="384" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+      <line x1="40" y1="40" x2="960" y2="40" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+      <line x1="40" y1="176" x2="960" y2="176" stroke="rgba(45,49,66,0.10)" stroke-width="1"/>
+      <line x1="40" y1="280" x2="960" y2="280" stroke="rgba(45,49,66,0.10)" stroke-width="1"/>
+      <line x1="40" y1="384" x2="960" y2="384" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
       <line x1="176" y1="40" x2="176" y2="384" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
 
       <!-- Lane labels -->
       <text x="48" y="104" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.18em">CLAUDE + SCRIPTS</text>
-      <text x="48" y="118" fill="#7a8399" font-size="9" font-family="'Geist', sans-serif">local files</text>
+      <text x="48" y="118" fill="#7a8399" font-size="9" font-family="'Geist', sans-serif">local · no browser</text>
       <text x="48" y="224" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.18em">CALCULATOR DATA</text>
       <text x="48" y="238" fill="#7a8399" font-size="9" font-family="'Geist', sans-serif">public · read-only</text>
       <text x="48" y="328" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.18em">PUBLIC LINK</text>
       <text x="48" y="342" fill="#7a8399" font-size="9" font-family="'Geist', sans-serif">shareable · editable</text>
 
       <!-- Connectors (drawn before nodes) -->
-      <!-- Spec → Build -->
-      <line x1="352" y1="108" x2="432" y2="108" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
-      <!-- Build → Save -->
-      <line x1="592" y1="108" x2="672" y2="108" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Spec → Build → Price → Save -->
+      <line x1="344" y1="108" x2="388" y2="108" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="540" y1="108" x2="584" y2="108" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="736" y1="108" x2="780" y2="108" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
       <!-- Schemas → Spec (skeleton) -->
-      <line x1="272" y1="204" x2="272" y2="136" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="268" y1="204" x2="268" y2="136" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
       <!-- Schemas → Build (validate) -->
-      <path d="M 352,228 H 504 Q 512,228 512,220 V 136" fill="none" stroke="#eb6c36" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <path d="M 344,228 H 456 Q 464,228 464,220 V 136" fill="none" stroke="#eb6c36" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <!-- Price files → Price -->
+      <line x1="660" y1="204" x2="660" y2="136" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Price files → Save (live check before upload) -->
+      <path d="M 736,228 H 804 Q 812,228 812,220 V 136" fill="none" stroke="#eb6c36" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
       <!-- Save → Link -->
-      <line x1="752" y1="136" x2="752" y2="308" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="850" y1="136" x2="850" y2="308" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Link → Save (read back + re-price) -->
+      <line x1="900" y1="308" x2="900" y2="136" stroke="#eb6c36" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-accent)"/>
 
       <!-- Connector labels -->
-      <rect x="280" y="180" width="48" height="12" rx="2" fill="#f5f5f5"/>
-      <text x="304" y="189" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SKELETON</text>
-      <rect x="404" y="208" width="48" height="12" rx="2" fill="#f5f5f5"/>
-      <text x="428" y="217" fill="#eb6c36" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">VALIDATE</text>
-      <rect x="760" y="236" width="48" height="12" rx="2" fill="#f5f5f5"/>
-      <text x="784" y="245" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SAVE API</text>
+      <rect x="276" y="180" width="48" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="300" y="189" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SKELETON</text>
+      <rect x="376" y="208" width="48" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="400" y="217" fill="#eb6c36" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">VALIDATE</text>
+      <rect x="668" y="180" width="40" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="688" y="189" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">PRICES</text>
+      <rect x="744" y="208" width="56" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="772" y="217" fill="#eb6c36" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">LIVE CHECK</text>
+      <rect x="796" y="254" width="48" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="820" y="263" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SAVE API</text>
+      <rect x="904" y="254" width="52" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="930" y="263" fill="#eb6c36" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">READ BACK</text>
 
       <!-- Nodes -->
       <!-- Assumptions + spec -->
-      <rect x="192" y="80" width="160" height="56" rx="6" fill="#f5f5f5"/>
-      <rect x="192" y="80" width="160" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <rect x="192" y="80" width="152" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
       <rect x="200" y="86" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
       <text x="216" y="95" fill="rgba(45,49,66,0.8)" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SPEC</text>
-      <text x="272" y="114" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Assumptions + spec</text>
-      <text x="272" y="128" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">calc_discover.py</text>
+      <text x="268" y="114" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Assumptions + spec</text>
+      <text x="268" y="128" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">calc_discover.py</text>
 
-      <!-- Build + validate (focal) -->
-      <rect x="432" y="80" width="160" height="56" rx="6" fill="#f5f5f5"/>
-      <rect x="432" y="80" width="160" height="56" rx="6" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
-      <rect x="440" y="86" width="32" height="12" rx="2" fill="transparent" stroke="rgba(235,108,54,0.50)" stroke-width="0.8"/>
-      <text x="456" y="95" fill="#eb6c36" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">BUILD</text>
-      <text x="512" y="114" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Build + validate</text>
-      <text x="512" y="128" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">calc_build.py</text>
+      <!-- Build + validate -->
+      <rect x="388" y="80" width="152" height="56" rx="6" fill="#fbeee8" stroke="#eb6c36" stroke-width="1"/>
+      <rect x="396" y="86" width="32" height="12" rx="2" fill="transparent" stroke="rgba(235,108,54,0.50)" stroke-width="0.8"/>
+      <text x="412" y="95" fill="#eb6c36" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">BUILD</text>
+      <text x="464" y="114" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Build + validate</text>
+      <text x="464" y="128" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">calc_build.py</text>
 
-      <!-- Save estimate -->
-      <rect x="672" y="80" width="160" height="56" rx="6" fill="#f5f5f5"/>
-      <rect x="672" y="80" width="160" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-      <rect x="680" y="86" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
-      <text x="696" y="95" fill="rgba(45,49,66,0.8)" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SAVE</text>
-      <text x="752" y="114" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Save estimate</text>
-      <text x="752" y="128" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">calc_save.py</text>
+      <!-- Price -->
+      <rect x="584" y="80" width="152" height="56" rx="6" fill="#fbeee8" stroke="#eb6c36" stroke-width="1"/>
+      <rect x="592" y="86" width="32" height="12" rx="2" fill="transparent" stroke="rgba(235,108,54,0.50)" stroke-width="0.8"/>
+      <text x="608" y="95" fill="#eb6c36" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PRICE</text>
+      <text x="660" y="114" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Calculator's own math</text>
+      <text x="660" y="128" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">calc_price.py</text>
+
+      <!-- Save + verify -->
+      <rect x="780" y="80" width="152" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <rect x="788" y="86" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+      <text x="804" y="95" fill="rgba(45,49,66,0.8)" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SAVE</text>
+      <text x="856" y="114" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Save + verify</text>
+      <text x="856" y="128" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">calc_save.py · audit</text>
 
       <!-- Live service schemas (external) -->
-      <rect x="192" y="204" width="160" height="48" rx="6" fill="#f5f5f5"/>
-      <rect x="192" y="204" width="160" height="48" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <rect x="192" y="204" width="152" height="48" rx="6" fill="#f0f0f1" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
       <rect x="200" y="210" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.30)" stroke-width="0.8"/>
       <text x="216" y="219" fill="rgba(45,49,66,0.7)" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CDN</text>
-      <text x="272" y="234" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Live service schemas</text>
-      <text x="272" y="246" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">definitions · pricing</text>
+      <text x="268" y="234" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Live service schemas</text>
+      <text x="268" y="246" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">definitions · options</text>
+
+      <!-- Live price files (external) -->
+      <rect x="584" y="204" width="152" height="48" rx="6" fill="#f0f0f1" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <rect x="592" y="210" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.30)" stroke-width="0.8"/>
+      <text x="608" y="219" fill="rgba(45,49,66,0.7)" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AWS</text>
+      <text x="660" y="234" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Live price files</text>
+      <text x="660" y="246" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">what calculator.aws loads</text>
 
       <!-- Shareable link (external) -->
-      <rect x="672" y="308" width="160" height="48" rx="6" fill="#f5f5f5"/>
-      <rect x="672" y="308" width="160" height="48" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
-      <rect x="680" y="314" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.30)" stroke-width="0.8"/>
-      <text x="696" y="323" fill="rgba(45,49,66,0.7)" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">URL</text>
-      <text x="752" y="338" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Shareable link</text>
-      <text x="752" y="350" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">…/#/estimate?id=…</text>
+      <rect x="780" y="308" width="152" height="48" rx="6" fill="#f0f0f1" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <rect x="788" y="314" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.30)" stroke-width="0.8"/>
+      <text x="804" y="323" fill="rgba(45,49,66,0.7)" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">URL</text>
+      <text x="856" y="338" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Shareable link</text>
+      <text x="856" y="350" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">…/#/estimate?id=…</text>
 
       <!-- Legend -->
-      <line x1="40" y1="408" x2="920" y2="408" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <line x1="40" y1="408" x2="960" y2="408" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
       <text x="40" y="426" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">LEGEND</text>
 
       <rect x="40" y="440" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
       <text x="60" y="448" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Step</text>
 
-      <rect x="120" y="440" width="14" height="10" rx="2" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
-      <text x="140" y="448" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">AWS-hosted</text>
+      <rect x="112" y="440" width="14" height="10" rx="2" fill="#f0f0f1" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="132" y="448" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">AWS-hosted</text>
 
-      <rect x="236" y="440" width="14" height="10" rx="2" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
-      <text x="256" y="448" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Validated against the live calculator</text>
+      <rect x="220" y="440" width="14" height="10" rx="2" fill="#fbeee8" stroke="#eb6c36" stroke-width="1"/>
+      <text x="240" y="448" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">The calculator's own rules and math, ported</text>
 
-      <line x1="428" y1="445" x2="456" y2="445" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
-      <text x="464" y="448" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Flow</text>
+      <line x1="444" y1="445" x2="472" y2="445" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <text x="480" y="448" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Flow</text>
 
-      <line x1="516" y1="445" x2="544" y2="445" stroke="#eb6c36" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
-      <text x="552" y="448" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Schema check</text>
+      <line x1="532" y1="445" x2="560" y2="445" stroke="#eb6c36" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <text x="568" y="448" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Check against live calculator data</text>
+
+      <line x1="728" y1="445" x2="756" y2="445" stroke="#eb6c36" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-accent)"/>
+      <text x="764" y="448" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Stored copy read back and re-priced</text>
     </svg>
   </div>
 </body>

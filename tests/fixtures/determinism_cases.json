@@ -1,0 +1,2786 @@
+{
+ "cases": [
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 111158.77
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "amazonElasticBlockStore-variant-17909d34",
+   "service": {
+    "calculationComponents": {
+     "durationOfInstanceRuns": {
+      "unit": "hours",
+      "value": "730"
+     },
+     "numberOfDirectAPIListRequests": {
+      "unit": "perMonth",
+      "value": "50"
+     },
+     "numberOfDirectAPIPUTRequests": {
+      "unit": "perMonth",
+      "value": "2.5"
+     },
+     "numberOfGETAPIRequests": {
+      "unit": "perHour",
+      "value": "100.25"
+     },
+     "numberOfInstances": {
+      "value": "730"
+     },
+     "numberOfSnapshotsToRestore": {
+      "value": "3"
+     },
+     "snapshotAmount": {
+      "unit": "gb|NA",
+      "value": "100"
+     },
+     "snapshotFrequency": {
+      "value": "59.83"
+     },
+     "storageAmount": {
+      "unit": "mb|NA",
+      "value": "1000"
+     },
+     "storageType": {
+      "value": "Storage General Purpose GB Mo"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "elasticBlockStore",
+    "region": "us-east-1",
+    "regionName": "US East (N. Virginia)",
+    "serviceCode": "amazonElasticBlockStore",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon Elastic Block Store (EBS)",
+    "version": "0.0.159"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 111352.11
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "amazonElasticBlockStore-variant-17909d34@eu-west-1",
+   "service": {
+    "calculationComponents": {
+     "durationOfInstanceRuns": {
+      "unit": "hours",
+      "value": "730"
+     },
+     "numberOfDirectAPIListRequests": {
+      "unit": "perMonth",
+      "value": "50"
+     },
+     "numberOfDirectAPIPUTRequests": {
+      "unit": "perMonth",
+      "value": "2.5"
+     },
+     "numberOfGETAPIRequests": {
+      "unit": "perHour",
+      "value": "100.25"
+     },
+     "numberOfInstances": {
+      "value": "730"
+     },
+     "numberOfSnapshotsToRestore": {
+      "value": "3"
+     },
+     "snapshotAmount": {
+      "unit": "gb|NA",
+      "value": "100"
+     },
+     "snapshotFrequency": {
+      "value": "59.83"
+     },
+     "storageAmount": {
+      "unit": "mb|NA",
+      "value": "1000"
+     },
+     "storageType": {
+      "value": "Storage General Purpose GB Mo"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "elasticBlockStore",
+    "region": "eu-west-1",
+    "regionName": "Europe (Ireland)",
+    "serviceCode": "amazonElasticBlockStore",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon Elastic Block Store (EBS)",
+    "version": "0.0.159"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 111545.45
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "amazonElasticBlockStore-variant-17909d34@ap-northeast-1",
+   "service": {
+    "calculationComponents": {
+     "durationOfInstanceRuns": {
+      "unit": "hours",
+      "value": "730"
+     },
+     "numberOfDirectAPIListRequests": {
+      "unit": "perMonth",
+      "value": "50"
+     },
+     "numberOfDirectAPIPUTRequests": {
+      "unit": "perMonth",
+      "value": "2.5"
+     },
+     "numberOfGETAPIRequests": {
+      "unit": "perHour",
+      "value": "100.25"
+     },
+     "numberOfInstances": {
+      "value": "730"
+     },
+     "numberOfSnapshotsToRestore": {
+      "value": "3"
+     },
+     "snapshotAmount": {
+      "unit": "gb|NA",
+      "value": "100"
+     },
+     "snapshotFrequency": {
+      "value": "59.83"
+     },
+     "storageAmount": {
+      "unit": "mb|NA",
+      "value": "1000"
+     },
+     "storageType": {
+      "value": "Storage General Purpose GB Mo"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "elasticBlockStore",
+    "region": "ap-northeast-1",
+    "regionName": "Asia Pacific (Tokyo)",
+    "serviceCode": "amazonElasticBlockStore",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon Elastic Block Store (EBS)",
+    "version": "0.0.159"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 0.17
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "awsSecretsManager-variant-b9ea206b",
+   "service": {
+    "calculationComponents": {
+     "NumberOfSecrets": {
+      "value": "5"
+     },
+     "numberOfAPIs": {
+      "unit": "perDay",
+      "value": "730"
+     },
+     "secretDuration": {
+      "unit": "hr",
+      "value": "20"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "awssecretsmanager",
+    "region": "us-east-1",
+    "regionName": "US East (N. Virginia)",
+    "serviceCode": "awsSecretsManager",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "AWS Secrets Manager",
+    "version": "0.0.24"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 0.17
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "awsSecretsManager-variant-b9ea206b@eu-west-1",
+   "service": {
+    "calculationComponents": {
+     "NumberOfSecrets": {
+      "value": "5"
+     },
+     "numberOfAPIs": {
+      "unit": "perDay",
+      "value": "730"
+     },
+     "secretDuration": {
+      "unit": "hr",
+      "value": "20"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "awssecretsmanager",
+    "region": "eu-west-1",
+    "regionName": "Europe (Ireland)",
+    "serviceCode": "awsSecretsManager",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "AWS Secrets Manager",
+    "version": "0.0.24"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 0.17
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "awsSecretsManager-variant-b9ea206b@ap-northeast-1",
+   "service": {
+    "calculationComponents": {
+     "NumberOfSecrets": {
+      "value": "5"
+     },
+     "numberOfAPIs": {
+      "unit": "perDay",
+      "value": "730"
+     },
+     "secretDuration": {
+      "unit": "hr",
+      "value": "20"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "awssecretsmanager",
+    "region": "ap-northeast-1",
+    "regionName": "Asia Pacific (Tokyo)",
+    "serviceCode": "awsSecretsManager",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "AWS Secrets Manager",
+    "version": "0.0.24"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 174058.03
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "amazonKinesisDataAnalytics-variant-447d33a0",
+   "service": {
+    "calculationComponents": {
+     "appBackupSize": {
+      "unit": "kb|NA",
+      "value": "20.37"
+     },
+     "numberOfBackups": {
+      "value": "4000"
+     },
+     "numberOfFlinkApps": {
+      "value": "3"
+     },
+     "numberOfFlinkKPU": {
+      "unit": "perMonth",
+      "value": "12.37"
+     },
+     "numberOfStudioApps": {
+      "value": "20"
+     },
+     "numberOfStudioKPU": {
+      "unit": "perHour",
+      "value": "100"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "template",
+    "region": "us-east-1",
+    "regionName": "US East (N. Virginia)",
+    "serviceCode": "amazonKinesisDataAnalytics",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon Managed Service for Apache Flink",
+    "version": "0.0.29"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 189972.4
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "amazonKinesisDataAnalytics-variant-447d33a0@eu-west-1",
+   "service": {
+    "calculationComponents": {
+     "appBackupSize": {
+      "unit": "kb|NA",
+      "value": "20.37"
+     },
+     "numberOfBackups": {
+      "value": "4000"
+     },
+     "numberOfFlinkApps": {
+      "value": "3"
+     },
+     "numberOfFlinkKPU": {
+      "unit": "perMonth",
+      "value": "12.37"
+     },
+     "numberOfStudioApps": {
+      "value": "20"
+     },
+     "numberOfStudioKPU": {
+      "unit": "perHour",
+      "value": "100"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "template",
+    "region": "eu-west-1",
+    "regionName": "Europe (Ireland)",
+    "serviceCode": "amazonKinesisDataAnalytics",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon Managed Service for Apache Flink",
+    "version": "0.0.29"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 223783.97
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "amazonKinesisDataAnalytics-variant-447d33a0@ap-northeast-1",
+   "service": {
+    "calculationComponents": {
+     "appBackupSize": {
+      "unit": "kb|NA",
+      "value": "20.37"
+     },
+     "numberOfBackups": {
+      "value": "4000"
+     },
+     "numberOfFlinkApps": {
+      "value": "3"
+     },
+     "numberOfFlinkKPU": {
+      "unit": "perMonth",
+      "value": "12.37"
+     },
+     "numberOfStudioApps": {
+      "value": "20"
+     },
+     "numberOfStudioKPU": {
+      "unit": "perHour",
+      "value": "100"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "template",
+    "region": "ap-northeast-1",
+    "regionName": "Asia Pacific (Tokyo)",
+    "serviceCode": "amazonKinesisDataAnalytics",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon Managed Service for Apache Flink",
+    "version": "0.0.29"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 3154877.08
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "awsShield-variant-ebb0e0ce",
+   "service": {
+    "calculationComponents": {
+     "LoadBalancingUsage": {
+      "unit": "gb|month",
+      "value": "1.5"
+     },
+     "cloudFrontUsage": {
+      "unit": "gb|month",
+      "value": "100"
+     },
+     "elasticIpUsage": {
+      "unit": "pb|month",
+      "value": "4000"
+     },
+     "globalAcceleratorUsage": {
+      "unit": "gb|month",
+      "value": "100"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "template",
+    "region": "us-east-1",
+    "regionName": "US East (N. Virginia)",
+    "serviceCode": "awsShield",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "AWS Shield",
+    "version": "0.0.22"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 3154877.08
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "awsShield-variant-ebb0e0ce@eu-west-1",
+   "service": {
+    "calculationComponents": {
+     "LoadBalancingUsage": {
+      "unit": "gb|month",
+      "value": "1.5"
+     },
+     "cloudFrontUsage": {
+      "unit": "gb|month",
+      "value": "100"
+     },
+     "elasticIpUsage": {
+      "unit": "pb|month",
+      "value": "4000"
+     },
+     "globalAcceleratorUsage": {
+      "unit": "gb|month",
+      "value": "100"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "template",
+    "region": "eu-west-1",
+    "regionName": "Europe (Ireland)",
+    "serviceCode": "awsShield",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "AWS Shield",
+    "version": "0.0.22"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 3154877.08
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "awsShield-variant-ebb0e0ce@ap-northeast-1",
+   "service": {
+    "calculationComponents": {
+     "LoadBalancingUsage": {
+      "unit": "gb|month",
+      "value": "1.5"
+     },
+     "cloudFrontUsage": {
+      "unit": "gb|month",
+      "value": "100"
+     },
+     "elasticIpUsage": {
+      "unit": "pb|month",
+      "value": "4000"
+     },
+     "globalAcceleratorUsage": {
+      "unit": "gb|month",
+      "value": "100"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "template",
+    "region": "ap-northeast-1",
+    "regionName": "Asia Pacific (Tokyo)",
+    "serviceCode": "awsShield",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "AWS Shield",
+    "version": "0.0.22"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 97200.26
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "amazonRoute53-variant-05bd63c6",
+   "service": {
+    "calculationComponents": {
+     "RRsetRecord": {
+      "value": "20"
+     },
+     "numberOFhours": {
+      "unit": "hr",
+      "value": "250"
+     },
+     "numberOfBasicChecksOutsideAWS": {
+      "value": "20.25"
+     },
+     "numberOfBasicChecksOutsideAWSMVP": {
+      "value": "3"
+     },
+     "numberOfBasicChecksWithinAWS": {
+      "value": "12"
+     },
+     "numberOfBasicChecksWithinAWSMVP": {
+      "value": "1000.25"
+     },
+     "numberOfDNSFirewallDomains": {
+      "value": "2"
+     },
+     "numberOfElasticNetworkInterfaces": {
+      "value": "20.5"
+     },
+     "numberOfFastIntervalChecksOutsideAWS": {
+      "value": "50"
+     },
+     "numberOfFastIntervalChecksOutsideAWSMVP": {
+      "value": "1000"
+     },
+     "numberOfFastIntervalChecksWithinAWS": {
+      "value": "4000.37"
+     },
+     "numberOfFastIntervalChecksWithinAWSMVP": {
+      "value": "3"
+     },
+     "numberOfFirewallDNSQueries": {
+      "unit": "millionPerMonth",
+      "value": "8"
+     },
+     "numberOfGeoDNSQueries": {
+      "unit": "perMonth",
+      "value": "1000"
+     },
+     "numberOfHTTPSChecksOutsideAWS": {
+      "value": "12.5"
+     },
+     "numberOfHTTPSChecksOutsideAWSMVP": {
+      "value": "12"
+     },
+     "numberOfHTTPSChecksWithinAWS": {
+      "value": "1000"
+     },
+     "numberOfHTTPSChecksWithinAWSMVP": {
+      "value": "4000"
+     },
+     "numberOfHostedZones": {
+      "value": "5"
+     },
+     "numberOfHostedZonesMVP": {
+      "value": "730"
+     },
+     "numberOfIPRoutingQueries": {
+      "unit": "perMonth",
+      "value": "5"
+     },
+     "numberOfLatencyBasedRoutingQueries": {
+      "unit": "perMonth",
+      "value": "250"
+     },
+     "numberOfLatencyMeasurementChecksOutsideAWS": {
+      "value": "50.5"
+     },
+     "numberOfLatencyMeasurementChecksOutsideAWSMVP": {
+      "value": "50.37"
+     },
+     "numberOfLatencyMeasurementChecksWithinAWS": {
+      "value": "20"
+     },
+     "numberOfLatencyMeasurementChecksWithinAWSMVP": {
+      "value": "1"
+     },
+     "numberOfPolicyRecordsForTrafficFlow": {
+      "value": "1000"
+     },
+     "numberOfRecursiveAverageDNSQueries": {
+      "unit": "millionPerMonth",
+      "value": "20"
+     },
+     "numberOfStandardQueries": {
+      "unit": "perMonth",
+      "value": "3"
+     },
+     "numberOfStandardQueriesMVP": {
+      "unit": "perMonth",
+      "value": "50"
+     },
+     "numberOfStringMatchingChecksOutsideAWS": {
+      "value": "20.37"
+     },
+     "numberOfStringMatchingChecksOutsideAWSMVP": {
+      "value": "1.25"
+     },
+     "numberOfStringMatchingChecksWithinAWS": {
+      "value": "12"
+     },
+     "numberOfStringMatchingChecksWithinAWSMVP": {
+      "value": "2.5"
+     },
+     "numberOfVPCs": {
+      "value": "1000"
+     },
+     "numberOf_IP_blocks": {
+      "value": "2"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "Route53",
+    "region": "us-east-1",
+    "regionName": "US East (N. Virginia)",
+    "serviceCode": "amazonRoute53",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon Route 53",
+    "version": "0.0.93"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 97200.26
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "amazonRoute53-variant-05bd63c6@eu-west-1",
+   "service": {
+    "calculationComponents": {
+     "RRsetRecord": {
+      "value": "20"
+     },
+     "numberOFhours": {
+      "unit": "hr",
+      "value": "250"
+     },
+     "numberOfBasicChecksOutsideAWS": {
+      "value": "20.25"
+     },
+     "numberOfBasicChecksOutsideAWSMVP": {
+      "value": "3"
+     },
+     "numberOfBasicChecksWithinAWS": {
+      "value": "12"
+     },
+     "numberOfBasicChecksWithinAWSMVP": {
+      "value": "1000.25"
+     },
+     "numberOfDNSFirewallDomains": {
+      "value": "2"
+     },
+     "numberOfElasticNetworkInterfaces": {
+      "value": "20.5"
+     },
+     "numberOfFastIntervalChecksOutsideAWS": {
+      "value": "50"
+     },
+     "numberOfFastIntervalChecksOutsideAWSMVP": {
+      "value": "1000"
+     },
+     "numberOfFastIntervalChecksWithinAWS": {
+      "value": "4000.37"
+     },
+     "numberOfFastIntervalChecksWithinAWSMVP": {
+      "value": "3"
+     },
+     "numberOfFirewallDNSQueries": {
+      "unit": "millionPerMonth",
+      "value": "8"
+     },
+     "numberOfGeoDNSQueries": {
+      "unit": "perMonth",
+      "value": "1000"
+     },
+     "numberOfHTTPSChecksOutsideAWS": {
+      "value": "12.5"
+     },
+     "numberOfHTTPSChecksOutsideAWSMVP": {
+      "value": "12"
+     },
+     "numberOfHTTPSChecksWithinAWS": {
+      "value": "1000"
+     },
+     "numberOfHTTPSChecksWithinAWSMVP": {
+      "value": "4000"
+     },
+     "numberOfHostedZones": {
+      "value": "5"
+     },
+     "numberOfHostedZonesMVP": {
+      "value": "730"
+     },
+     "numberOfIPRoutingQueries": {
+      "unit": "perMonth",
+      "value": "5"
+     },
+     "numberOfLatencyBasedRoutingQueries": {
+      "unit": "perMonth",
+      "value": "250"
+     },
+     "numberOfLatencyMeasurementChecksOutsideAWS": {
+      "value": "50.5"
+     },
+     "numberOfLatencyMeasurementChecksOutsideAWSMVP": {
+      "value": "50.37"
+     },
+     "numberOfLatencyMeasurementChecksWithinAWS": {
+      "value": "20"
+     },
+     "numberOfLatencyMeasurementChecksWithinAWSMVP": {
+      "value": "1"
+     },
+     "numberOfPolicyRecordsForTrafficFlow": {
+      "value": "1000"
+     },
+     "numberOfRecursiveAverageDNSQueries": {
+      "unit": "millionPerMonth",
+      "value": "20"
+     },
+     "numberOfStandardQueries": {
+      "unit": "perMonth",
+      "value": "3"
+     },
+     "numberOfStandardQueriesMVP": {
+      "unit": "perMonth",
+      "value": "50"
+     },
+     "numberOfStringMatchingChecksOutsideAWS": {
+      "value": "20.37"
+     },
+     "numberOfStringMatchingChecksOutsideAWSMVP": {
+      "value": "1.25"
+     },
+     "numberOfStringMatchingChecksWithinAWS": {
+      "value": "12"
+     },
+     "numberOfStringMatchingChecksWithinAWSMVP": {
+      "value": "2.5"
+     },
+     "numberOfVPCs": {
+      "value": "1000"
+     },
+     "numberOf_IP_blocks": {
+      "value": "2"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "Route53",
+    "region": "eu-west-1",
+    "regionName": "Europe (Ireland)",
+    "serviceCode": "amazonRoute53",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon Route 53",
+    "version": "0.0.93"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 97200.26
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "amazonRoute53-variant-05bd63c6@ap-northeast-1",
+   "service": {
+    "calculationComponents": {
+     "RRsetRecord": {
+      "value": "20"
+     },
+     "numberOFhours": {
+      "unit": "hr",
+      "value": "250"
+     },
+     "numberOfBasicChecksOutsideAWS": {
+      "value": "20.25"
+     },
+     "numberOfBasicChecksOutsideAWSMVP": {
+      "value": "3"
+     },
+     "numberOfBasicChecksWithinAWS": {
+      "value": "12"
+     },
+     "numberOfBasicChecksWithinAWSMVP": {
+      "value": "1000.25"
+     },
+     "numberOfDNSFirewallDomains": {
+      "value": "2"
+     },
+     "numberOfElasticNetworkInterfaces": {
+      "value": "20.5"
+     },
+     "numberOfFastIntervalChecksOutsideAWS": {
+      "value": "50"
+     },
+     "numberOfFastIntervalChecksOutsideAWSMVP": {
+      "value": "1000"
+     },
+     "numberOfFastIntervalChecksWithinAWS": {
+      "value": "4000.37"
+     },
+     "numberOfFastIntervalChecksWithinAWSMVP": {
+      "value": "3"
+     },
+     "numberOfFirewallDNSQueries": {
+      "unit": "millionPerMonth",
+      "value": "8"
+     },
+     "numberOfGeoDNSQueries": {
+      "unit": "perMonth",
+      "value": "1000"
+     },
+     "numberOfHTTPSChecksOutsideAWS": {
+      "value": "12.5"
+     },
+     "numberOfHTTPSChecksOutsideAWSMVP": {
+      "value": "12"
+     },
+     "numberOfHTTPSChecksWithinAWS": {
+      "value": "1000"
+     },
+     "numberOfHTTPSChecksWithinAWSMVP": {
+      "value": "4000"
+     },
+     "numberOfHostedZones": {
+      "value": "5"
+     },
+     "numberOfHostedZonesMVP": {
+      "value": "730"
+     },
+     "numberOfIPRoutingQueries": {
+      "unit": "perMonth",
+      "value": "5"
+     },
+     "numberOfLatencyBasedRoutingQueries": {
+      "unit": "perMonth",
+      "value": "250"
+     },
+     "numberOfLatencyMeasurementChecksOutsideAWS": {
+      "value": "50.5"
+     },
+     "numberOfLatencyMeasurementChecksOutsideAWSMVP": {
+      "value": "50.37"
+     },
+     "numberOfLatencyMeasurementChecksWithinAWS": {
+      "value": "20"
+     },
+     "numberOfLatencyMeasurementChecksWithinAWSMVP": {
+      "value": "1"
+     },
+     "numberOfPolicyRecordsForTrafficFlow": {
+      "value": "1000"
+     },
+     "numberOfRecursiveAverageDNSQueries": {
+      "unit": "millionPerMonth",
+      "value": "20"
+     },
+     "numberOfStandardQueries": {
+      "unit": "perMonth",
+      "value": "3"
+     },
+     "numberOfStandardQueriesMVP": {
+      "unit": "perMonth",
+      "value": "50"
+     },
+     "numberOfStringMatchingChecksOutsideAWS": {
+      "value": "20.37"
+     },
+     "numberOfStringMatchingChecksOutsideAWSMVP": {
+      "value": "1.25"
+     },
+     "numberOfStringMatchingChecksWithinAWS": {
+      "value": "12"
+     },
+     "numberOfStringMatchingChecksWithinAWSMVP": {
+      "value": "2.5"
+     },
+     "numberOfVPCs": {
+      "value": "1000"
+     },
+     "numberOf_IP_blocks": {
+      "value": "2"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "Route53",
+    "region": "ap-northeast-1",
+    "regionName": "Asia Pacific (Tokyo)",
+    "serviceCode": "amazonRoute53",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon Route 53",
+    "version": "0.0.93"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 5548
+    },
+    "status": "priceUpdated",
+    "subServices": [
+     {
+      "serviceCost": {
+       "monthly": 5548
+      },
+      "status": null
+     }
+    ]
+   },
+   "id": "amazonQuickSight-variant-0480e354",
+   "service": {
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "amazonQuickSight",
+    "region": "us-east-1",
+    "regionName": "US East (N. Virginia)",
+    "serviceCode": "amazonQuickSight",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon QuickSight",
+    "subServices": [
+     {
+      "calculationComponents": {
+       "numberOfAuthorPros": {
+        "value": "5"
+       },
+       "numberOfAuthors": {
+        "value": "100"
+       },
+       "numberOfReaderPros": {
+        "value": "5"
+       },
+       "numberOfReaders": {
+        "value": "1000"
+       },
+       "percentAnnualAuthors": {
+        "value": "10.37"
+       },
+       "percentMonthlyAuthors": {
+        "value": "75"
+       },
+       "spiceGBs": {
+        "value": "3"
+       }
+      },
+      "configSummary": "",
+      "description": null,
+      "estimateFor": "userPricing",
+      "region": "us-east-1",
+      "regionName": "US East (N. Virginia)",
+      "serviceCode": "amazonQuickSightReadersAuthorsSpice",
+      "serviceCost": {
+       "monthly": 0.0,
+       "upfront": 0.0
+      },
+      "serviceName": "Amazon QuickSight Readers, Authors, SPICE",
+      "version": "0.0.36"
+     }
+    ],
+    "version": "0.0.33"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 256466.85,
+     "upfront": 1230
+    },
+    "status": "priceUpdated",
+    "subServices": [
+     {
+      "serviceCost": {
+       "monthly": 256466.85,
+       "upfront": 1230
+      },
+      "status": null
+     }
+    ]
+   },
+   "id": "amazonDynamoDb-variant-e1674a5e",
+   "service": {
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "simpleStorageServiceClassesGroup",
+    "region": "us-east-1",
+    "regionName": "US East (N. Virginia)",
+    "serviceCode": "amazonDynamoDb",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon DynamoDB",
+    "subServices": [
+     {
+      "calculationComponents": {
+       "averageItemSizeForAllAttributesProvisioned": {
+        "unit": "kb|NA",
+        "value": "1000"
+       },
+       "baselineReadRateId": {
+        "unit": "perSecond",
+        "value": "12"
+       },
+       "baselineWriteRateId": {
+        "unit": "perSecond",
+        "value": "2"
+       },
+       "durationPeakReadId": {
+        "unit": "hoursPerMonth",
+        "value": "3.37"
+       },
+       "durationPeakWriteId": {
+        "unit": "hoursPerMonth",
+        "value": "8"
+       },
+       "eventuallyConsistentId": {
+        "value": "10"
+       },
+       "peakReadRateId": {
+        "unit": "perSecond",
+        "value": "250"
+       },
+       "peakWriteRateId": {
+        "unit": "perSecond",
+        "value": "8"
+       },
+       "percentReservedCapacity": {
+        "value": "10"
+       },
+       "percentWriteReservedCapacity": {
+        "value": "50.37"
+       },
+       "provisionedDataStorageSize": {
+        "unit": "tb|NA",
+        "value": "1000"
+       },
+       "reservedCapacityTermRead": {
+        "value": "1yr"
+       },
+       "reservedCapacityTermWrite": {
+        "value": "1yr"
+       },
+       "selectTableClassProvisioned": {
+        "value": "standard"
+       },
+       "standardWritesId": {
+        "value": "50"
+       },
+       "stronglyConsistentId": {
+        "value": "5"
+       },
+       "transactionalId": {
+        "value": "10"
+       },
+       "transactionalWriteId": {
+        "value": "10"
+       }
+      },
+      "configSummary": "",
+      "description": null,
+      "estimateFor": "dynamoDBProvisioned",
+      "region": "us-east-1",
+      "regionName": "US East (N. Virginia)",
+      "serviceCode": "amazonDynamoDbProvisionedThroughputCapacity",
+      "serviceCost": {
+       "monthly": 0.0,
+       "upfront": 0.0
+      },
+      "serviceName": "DynamoDB provisioned capacity",
+      "version": "0.0.192"
+     }
+    ],
+    "version": "0.0.65"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 5180094099.3
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "amazonApiGateway-variant-ffa62633",
+   "service": {
+    "calculationComponents": {
+     "APIOpsMult": {
+      "value": "1000000"
+     },
+     "RESTMult": {
+      "value": "1000"
+     },
+     "WebSocketMult": {
+      "value": "1000000000"
+     },
+     "cacheSize": {
+      "value": "Caching Memory Size 58 2"
+     },
+     "connDuration": {
+      "unit": "min",
+      "value": "20"
+     },
+     "connRate": {
+      "unit": "perSecond",
+      "value": "730"
+     },
+     "dataPerRequest": {
+      "unit": "mb|NA",
+      "value": "1.5"
+     },
+     "msgSize": {
+      "unit": "kb|NA",
+      "value": "3"
+     },
+     "numberOfAPIRequests": {
+      "unit": "perSecond",
+      "value": "730"
+     },
+     "numberOfRESTRequests": {
+      "unit": "perSecond",
+      "value": "50"
+     },
+     "numberOfWSRequests": {
+      "unit": "perDay",
+      "value": "3.25"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "template",
+    "region": "us-east-1",
+    "regionName": "US East (N. Virginia)",
+    "serviceCode": "amazonApiGateway",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon API Gateway",
+    "version": "0.0.59"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 5755671208.34
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "amazonApiGateway-variant-ffa62633@eu-west-1",
+   "service": {
+    "calculationComponents": {
+     "APIOpsMult": {
+      "value": "1000000"
+     },
+     "RESTMult": {
+      "value": "1000"
+     },
+     "WebSocketMult": {
+      "value": "1000000000"
+     },
+     "cacheSize": {
+      "value": "Caching Memory Size 58 2"
+     },
+     "connDuration": {
+      "unit": "min",
+      "value": "20"
+     },
+     "connRate": {
+      "unit": "perSecond",
+      "value": "730"
+     },
+     "dataPerRequest": {
+      "unit": "mb|NA",
+      "value": "1.5"
+     },
+     "msgSize": {
+      "unit": "kb|NA",
+      "value": "3"
+     },
+     "numberOfAPIRequests": {
+      "unit": "perSecond",
+      "value": "730"
+     },
+     "numberOfRESTRequests": {
+      "unit": "perSecond",
+      "value": "50"
+     },
+     "numberOfWSRequests": {
+      "unit": "perDay",
+      "value": "3.25"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "template",
+    "region": "eu-west-1",
+    "regionName": "Europe (Ireland)",
+    "serviceCode": "amazonApiGateway",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon API Gateway",
+    "version": "0.0.59"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 6791669046.93
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "amazonApiGateway-variant-ffa62633@ap-northeast-1",
+   "service": {
+    "calculationComponents": {
+     "APIOpsMult": {
+      "value": "1000000"
+     },
+     "RESTMult": {
+      "value": "1000"
+     },
+     "WebSocketMult": {
+      "value": "1000000000"
+     },
+     "cacheSize": {
+      "value": "Caching Memory Size 58 2"
+     },
+     "connDuration": {
+      "unit": "min",
+      "value": "20"
+     },
+     "connRate": {
+      "unit": "perSecond",
+      "value": "730"
+     },
+     "dataPerRequest": {
+      "unit": "mb|NA",
+      "value": "1.5"
+     },
+     "msgSize": {
+      "unit": "kb|NA",
+      "value": "3"
+     },
+     "numberOfAPIRequests": {
+      "unit": "perSecond",
+      "value": "730"
+     },
+     "numberOfRESTRequests": {
+      "unit": "perSecond",
+      "value": "50"
+     },
+     "numberOfWSRequests": {
+      "unit": "perDay",
+      "value": "3.25"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "template",
+    "region": "ap-northeast-1",
+    "regionName": "Asia Pacific (Tokyo)",
+    "serviceCode": "amazonApiGateway",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon API Gateway",
+    "version": "0.0.59"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 8.99
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "amazonElasticBlockStore-default-c7734bb0",
+   "service": {
+    "calculationComponents": {
+     "durationOfInstanceRuns": {
+      "unit": "hours",
+      "value": "730"
+     },
+     "numberOfDirectAPIListRequests": {
+      "unit": "perMonth",
+      "value": "0"
+     },
+     "numberOfDirectAPIPUTRequests": {
+      "unit": "perMonth",
+      "value": "0"
+     },
+     "numberOfGETAPIRequests": {
+      "unit": "perMonth",
+      "value": "0"
+     },
+     "numberOfInstances": {
+      "value": "1"
+     },
+     "numberOfSnapshotsToRestore": {
+      "value": "0"
+     },
+     "snapshotAmount": {
+      "unit": "gb|NA",
+      "value": "3"
+     },
+     "snapshotFrequency": {
+      "value": "59.83"
+     },
+     "storageAmount": {
+      "unit": "gb|NA",
+      "value": "30"
+     },
+     "storageType": {
+      "value": "Storage General Purpose GB Mo"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "elasticBlockStore",
+    "region": "us-east-1",
+    "regionName": "US East (N. Virginia)",
+    "serviceCode": "amazonElasticBlockStore",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon Elastic Block Store (EBS)",
+    "version": "0.0.159"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 9.29
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "amazonElasticBlockStore-default-c7734bb0@eu-west-1",
+   "service": {
+    "calculationComponents": {
+     "durationOfInstanceRuns": {
+      "unit": "hours",
+      "value": "730"
+     },
+     "numberOfDirectAPIListRequests": {
+      "unit": "perMonth",
+      "value": "0"
+     },
+     "numberOfDirectAPIPUTRequests": {
+      "unit": "perMonth",
+      "value": "0"
+     },
+     "numberOfGETAPIRequests": {
+      "unit": "perMonth",
+      "value": "0"
+     },
+     "numberOfInstances": {
+      "value": "1"
+     },
+     "numberOfSnapshotsToRestore": {
+      "value": "0"
+     },
+     "snapshotAmount": {
+      "unit": "gb|NA",
+      "value": "3"
+     },
+     "snapshotFrequency": {
+      "value": "59.83"
+     },
+     "storageAmount": {
+      "unit": "gb|NA",
+      "value": "30"
+     },
+     "storageType": {
+      "value": "Storage General Purpose GB Mo"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "elasticBlockStore",
+    "region": "eu-west-1",
+    "regionName": "Europe (Ireland)",
+    "serviceCode": "amazonElasticBlockStore",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon Elastic Block Store (EBS)",
+    "version": "0.0.159"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 9.59
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "amazonElasticBlockStore-default-c7734bb0@ap-northeast-1",
+   "service": {
+    "calculationComponents": {
+     "durationOfInstanceRuns": {
+      "unit": "hours",
+      "value": "730"
+     },
+     "numberOfDirectAPIListRequests": {
+      "unit": "perMonth",
+      "value": "0"
+     },
+     "numberOfDirectAPIPUTRequests": {
+      "unit": "perMonth",
+      "value": "0"
+     },
+     "numberOfGETAPIRequests": {
+      "unit": "perMonth",
+      "value": "0"
+     },
+     "numberOfInstances": {
+      "value": "1"
+     },
+     "numberOfSnapshotsToRestore": {
+      "value": "0"
+     },
+     "snapshotAmount": {
+      "unit": "gb|NA",
+      "value": "3"
+     },
+     "snapshotFrequency": {
+      "value": "59.83"
+     },
+     "storageAmount": {
+      "unit": "gb|NA",
+      "value": "30"
+     },
+     "storageType": {
+      "value": "Storage General Purpose GB Mo"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "elasticBlockStore",
+    "region": "ap-northeast-1",
+    "regionName": "Asia Pacific (Tokyo)",
+    "serviceCode": "amazonElasticBlockStore",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon Elastic Block Store (EBS)",
+    "version": "0.0.159"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 0.4
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "awsSecretsManager-default-6489e110",
+   "service": {
+    "calculationComponents": {
+     "NumberOfSecrets": {
+      "value": "1"
+     },
+     "numberOfAPIs": {
+      "unit": "perMonth",
+      "value": "1"
+     },
+     "secretDuration": {
+      "unit": "day",
+      "value": "30"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "awssecretsmanager",
+    "region": "us-east-1",
+    "regionName": "US East (N. Virginia)",
+    "serviceCode": "awsSecretsManager",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "AWS Secrets Manager",
+    "version": "0.0.24"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 0.4
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "awsSecretsManager-default-6489e110@eu-west-1",
+   "service": {
+    "calculationComponents": {
+     "NumberOfSecrets": {
+      "value": "1"
+     },
+     "numberOfAPIs": {
+      "unit": "perMonth",
+      "value": "1"
+     },
+     "secretDuration": {
+      "unit": "day",
+      "value": "30"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "awssecretsmanager",
+    "region": "eu-west-1",
+    "regionName": "Europe (Ireland)",
+    "serviceCode": "awsSecretsManager",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "AWS Secrets Manager",
+    "version": "0.0.24"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 0.4
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   },
+   "id": "awsSecretsManager-default-6489e110@ap-northeast-1",
+   "service": {
+    "calculationComponents": {
+     "NumberOfSecrets": {
+      "value": "1"
+     },
+     "numberOfAPIs": {
+      "unit": "perMonth",
+      "value": "1"
+     },
+     "secretDuration": {
+      "unit": "day",
+      "value": "30"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "awssecretsmanager",
+    "region": "ap-northeast-1",
+    "regionName": "Asia Pacific (Tokyo)",
+    "serviceCode": "awsSecretsManager",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "AWS Secrets Manager",
+    "version": "0.0.24"
+   }
+  },
+  {
+   "calculator": {
+    "serviceCost": {
+     "monthly": 0
+    },
+    "status": "readOnly",
+    "subServices": []
+   },
+   "id": "awsDeviceFarm-default-784ca7f2",
+   "service": {
+    "calculationComponents": {
+     "DeviceOS": {
+      "value": "none"
+     },
+     "browserMinutes": {
+      "value": "0"
+     },
+     "browsers": {
+      "value": "automated testing minutes on Windows OS and Chrome per minutes"
+     },
+     "usageType": {
+      "value": "none"
+     }
+    },
+    "configSummary": "",
+    "description": null,
+    "estimateFor": "template_0",
+    "region": "us-east-1",
+    "regionName": "US East (N. Virginia)",
+    "serviceCode": "awsDeviceFarm",
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "AWS Device Farm",
+    "version": "0.0.6"
+   }
+  },
+  {
+   "id": "ec2Enhancement-0056-0eac0676",
+   "service": {
+    "calculationComponents": {
+     "tenancy": {
+      "value": "shared"
+     },
+     "selectedOS": {
+      "value": "linux"
+     },
+     "workloadSelection": {
+      "value": "weekly"
+     },
+     "workload": {
+      "value": {
+       "workloadType": "weekly",
+       "data": {
+        "baseline": {
+         "value": "2"
+        },
+        "peak": {
+         "value": "4"
+        },
+        "days": {
+         "value": "6"
+        },
+        "hours": {
+         "value": "4"
+        },
+        "minutes": {
+         "value": "30"
+        }
+       }
+      }
+     },
+     "instanceType": {
+      "value": "r6gd.4xlarge"
+     },
+     "pricingStrategy": {
+      "value": {
+       "selectedOption": "on-demand",
+       "utilizationValue": "100",
+       "utilizationUnit": "%Utilized/Month"
+      }
+     },
+     "detailedMonitoringCheckbox": {
+      "value": true
+     },
+     "ec2AdvancedPricingMetrics": {
+      "value": 2
+     },
+     "dataTransferForEC2": {
+      "value": []
+     },
+     "aditionalCost": {
+      "value": "0"
+     },
+     "snapshotFrequency": {
+      "value": "4.35"
+     },
+     "snapshotAmount": {
+      "value": "1",
+      "unit": "gb|NA"
+     },
+     "storageAmount": {
+      "value": "30",
+      "unit": "gb|NA"
+     },
+     "storageType": {
+      "value": "Storage General Purpose gp3 GB Mo"
+     },
+     "gp3Iops": {
+      "value": "6000"
+     },
+     "gp3Throughput": {
+      "value": "250",
+      "unit": "mbps"
+     }
+    },
+    "serviceCode": "ec2Enhancement",
+    "region": "us-east-1",
+    "estimateFor": "template",
+    "version": "0.0.68",
+    "description": "ec2 case 56",
+    "serviceCost": {
+     "monthly": 1.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon EC2",
+    "regionName": "US East (N. Virginia)",
+    "configSummary": ""
+   },
+   "calculator": {
+    "serviceCost": {
+     "monthly": 2629.6,
+     "upfront": 0
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   }
+  },
+  {
+   "id": "ec2Enhancement-0182-9f3e06c0",
+   "service": {
+    "calculationComponents": {
+     "tenancy": {
+      "value": "shared"
+     },
+     "selectedOS": {
+      "value": "linux"
+     },
+     "workloadSelection": {
+      "value": "monthly"
+     },
+     "workload": {
+      "value": {
+       "workloadType": "monthly",
+       "data": {
+        "baseline": {
+         "value": "1"
+        },
+        "peak": {
+         "value": "8"
+        },
+        "days": {
+         "value": "21"
+        },
+        "hours": {
+         "value": "4"
+        },
+        "minutes": {
+         "value": "0"
+        }
+       }
+      }
+     },
+     "instanceType": {
+      "value": "inf1.24xlarge"
+     },
+     "pricingStrategy": {
+      "value": {
+       "selectedOption": "standard",
+       "term": "3 Year",
+       "upfrontPayment": "None",
+       "model": "standard"
+      }
+     },
+     "detailedMonitoringCheckbox": {
+      "value": false
+     },
+     "ec2AdvancedPricingMetrics": {
+      "value": 3
+     },
+     "dataTransferForEC2": {
+      "value": []
+     },
+     "aditionalCost": {
+      "value": "0"
+     },
+     "snapshotFrequency": {
+      "value": "0"
+     },
+     "snapshotAmount": {
+      "value": "1",
+      "unit": "gb|NA"
+     },
+     "storageAmount": {
+      "value": "100",
+      "unit": "gb|NA"
+     },
+     "storageType": {
+      "value": "Storage Provisioned IOPS GB Mo"
+     },
+     "iops": {
+      "value": "1000"
+     }
+    },
+    "serviceCode": "ec2Enhancement",
+    "region": "us-east-1",
+    "estimateFor": "template",
+    "version": "0.0.68",
+    "description": "ec2 case 182",
+    "serviceCost": {
+     "monthly": 1.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon EC2",
+    "regionName": "US East (N. Virginia)",
+    "configSummary": ""
+   },
+   "calculator": {
+    "serviceCost": {
+     "monthly": 15604.83,
+     "upfront": 0
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   }
+  },
+  {
+   "id": "ec2Enhancement-0049-8c33daa9",
+   "service": {
+    "calculationComponents": {
+     "tenancy": {
+      "value": "shared"
+     },
+     "selectedOS": {
+      "value": "linux"
+     },
+     "workloadSelection": {
+      "value": "consistent"
+     },
+     "workload": {
+      "value": {
+       "workloadType": "consistent",
+       "data": "10"
+      }
+     },
+     "instanceType": {
+      "value": "i8ge.18xlarge"
+     },
+     "pricingStrategy": {
+      "value": {
+       "selectedOption": "instance-savings",
+       "term": "3 Year",
+       "upfrontPayment": "Partial",
+       "model": "instanceSavings"
+      }
+     },
+     "detailedMonitoringCheckbox": {
+      "value": false
+     },
+     "ec2AdvancedPricingMetrics": {
+      "value": 1
+     },
+     "dataTransferForEC2": {
+      "value": []
+     },
+     "aditionalCost": {
+      "value": "12.5"
+     },
+     "snapshotFrequency": {
+      "value": "0"
+     },
+     "snapshotAmount": {
+      "value": "10",
+      "unit": "gb|NA"
+     },
+     "storageAmount": {
+      "value": "100",
+      "unit": "gb|NA"
+     },
+     "storageType": {
+      "value": "Storage General Purpose gp3 GB Mo"
+     },
+     "gp3Iops": {
+      "value": "3000"
+     },
+     "gp3Throughput": {
+      "value": "125",
+      "unit": "mbps"
+     }
+    },
+    "serviceCode": "ec2Enhancement",
+    "region": "us-east-1",
+    "estimateFor": "template",
+    "version": "0.0.68",
+    "description": "ec2 case 49",
+    "serviceCost": {
+     "monthly": 1.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon EC2",
+    "regionName": "US East (N. Virginia)",
+    "configSummary": ""
+   },
+   "calculator": {
+    "serviceCost": {
+     "monthly": 12647.77,
+     "upfront": 451989.72
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   }
+  },
+  {
+   "id": "ec2Enhancement-0164-a4bf94ad",
+   "service": {
+    "calculationComponents": {
+     "tenancy": {
+      "value": "shared"
+     },
+     "selectedOS": {
+      "value": "linux"
+     },
+     "workloadSelection": {
+      "value": "consistent"
+     },
+     "workload": {
+      "value": {
+       "workloadType": "consistent",
+       "data": "3"
+      }
+     },
+     "instanceType": {
+      "value": "m8i.metal-96xl"
+     },
+     "pricingStrategy": {
+      "value": {
+       "selectedOption": "convertible",
+       "term": "3 Year",
+       "upfrontPayment": "None",
+       "model": "convertible"
+      }
+     },
+     "detailedMonitoringCheckbox": {
+      "value": false
+     },
+     "ec2AdvancedPricingMetrics": {
+      "value": 3
+     },
+     "dataTransferForEC2": {
+      "value": []
+     },
+     "aditionalCost": {
+      "value": "0"
+     },
+     "snapshotFrequency": {
+      "value": "0"
+     },
+     "snapshotAmount": {
+      "value": "10",
+      "unit": "gb|NA"
+     },
+     "storageAmount": {
+      "value": "500",
+      "unit": "gb|NA"
+     },
+     "storageType": {
+      "value": "Storage General Purpose GB Mo"
+     }
+    },
+    "serviceCode": "ec2Enhancement",
+    "region": "us-east-1",
+    "estimateFor": "template",
+    "version": "0.0.68",
+    "description": "ec2 case 164",
+    "serviceCost": {
+     "monthly": 1.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon EC2",
+    "regionName": "US East (N. Virginia)",
+    "configSummary": ""
+   },
+   "calculator": {
+    "serviceCost": {
+     "monthly": 0
+    },
+    "status": "readOnly",
+    "subServices": []
+   }
+  },
+  {
+   "id": "ec2Enhancement-0056-0eac0676",
+   "service": {
+    "calculationComponents": {
+     "tenancy": {
+      "value": "shared"
+     },
+     "selectedOS": {
+      "value": "linux"
+     },
+     "workloadSelection": {
+      "value": "weekly"
+     },
+     "workload": {
+      "value": {
+       "workloadType": "weekly",
+       "data": {
+        "baseline": {
+         "value": "2"
+        },
+        "peak": {
+         "value": "4"
+        },
+        "days": {
+         "value": "6"
+        },
+        "hours": {
+         "value": "4"
+        },
+        "minutes": {
+         "value": "30"
+        }
+       }
+      }
+     },
+     "instanceType": {
+      "value": "r6gd.4xlarge"
+     },
+     "pricingStrategy": {
+      "value": {
+       "selectedOption": "on-demand",
+       "utilizationValue": "100",
+       "utilizationUnit": "%Utilized/Month"
+      }
+     },
+     "detailedMonitoringCheckbox": {
+      "value": true
+     },
+     "ec2AdvancedPricingMetrics": {
+      "value": 2
+     },
+     "dataTransferForEC2": {
+      "value": []
+     },
+     "aditionalCost": {
+      "value": "0"
+     },
+     "snapshotFrequency": {
+      "value": "4.35"
+     },
+     "snapshotAmount": {
+      "value": "1",
+      "unit": "gb|NA"
+     },
+     "storageAmount": {
+      "value": "30",
+      "unit": "gb|NA"
+     },
+     "storageType": {
+      "value": "Storage General Purpose gp3 GB Mo"
+     },
+     "gp3Iops": {
+      "value": "6000"
+     },
+     "gp3Throughput": {
+      "value": "250",
+      "unit": "mbps"
+     }
+    },
+    "serviceCode": "ec2Enhancement",
+    "region": "us-east-1",
+    "estimateFor": "template",
+    "version": "0.0.68",
+    "description": "ec2 case 56",
+    "serviceCost": {
+     "monthly": 1.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon EC2",
+    "regionName": "US East (N. Virginia)",
+    "configSummary": ""
+   },
+   "calculator": {
+    "serviceCost": {
+     "monthly": 2629.6,
+     "upfront": 0
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   }
+  },
+  {
+   "id": "ec2Enhancement-dt06-0dabf9fd",
+   "service": {
+    "calculationComponents": {
+     "tenancy": {
+      "value": "shared"
+     },
+     "selectedOS": {
+      "value": "linux"
+     },
+     "workloadSelection": {
+      "value": "consistent"
+     },
+     "workload": {
+      "value": {
+       "workloadType": "consistent",
+       "data": "1"
+      }
+     },
+     "instanceType": {
+      "value": "t3.medium"
+     },
+     "pricingStrategy": {
+      "value": {
+       "selectedOption": "on-demand",
+       "utilizationValue": "100",
+       "utilizationUnit": "%Utilized/Month"
+      }
+     },
+     "storageType": {
+      "value": "Storage General Purpose gp3 GB Mo"
+     },
+     "storageAmount": {
+      "value": "30",
+      "unit": "gb|NA"
+     },
+     "snapshotFrequency": {
+      "value": "0"
+     },
+     "detailedMonitoringCheckbox": {
+      "value": false
+     },
+     "ec2AdvancedPricingMetrics": {
+      "value": 1
+     },
+     "dataTransferForEC2": {
+      "value": [
+       {
+        "entryType": "OUTBOUND",
+        "value": "10",
+        "unit": "tb_month",
+        "toRegion": "External-5G-Carrier"
+       },
+       {
+        "entryType": "INBOUND",
+        "value": "5.5",
+        "unit": "gb_month",
+        "fromRegion": "External"
+       },
+       {
+        "entryType": "INBOUND",
+        "value": "15000",
+        "unit": "gb_month",
+        "fromRegion": "us-west-2"
+       },
+       {
+        "entryType": "INTRA_REGION",
+        "value": "15000",
+        "unit": "gb_month"
+       },
+       {
+        "entryType": "OUTBOUND",
+        "value": "10240.5",
+        "unit": "gb_month",
+        "toRegion": "External"
+       }
+      ]
+     },
+     "aditionalCost": {
+      "value": "0"
+     },
+     "gp3Iops": {
+      "value": "3000"
+     },
+     "gp3Throughput": {
+      "value": "125",
+      "unit": "mbps"
+     }
+    },
+    "serviceCode": "ec2Enhancement",
+    "region": "us-east-1",
+    "estimateFor": "template",
+    "version": "0.0.68",
+    "description": null,
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon EC2",
+    "regionName": "US East (N. Virginia)",
+    "configSummary": ""
+   },
+   "calculator": {
+    "serviceCost": {
+     "monthly": 1459.21,
+     "upfront": 0
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   }
+  },
+  {
+   "id": "ec2Enhancement-dt07-7fa9c24e",
+   "service": {
+    "calculationComponents": {
+     "tenancy": {
+      "value": "shared"
+     },
+     "selectedOS": {
+      "value": "linux"
+     },
+     "workloadSelection": {
+      "value": "consistent"
+     },
+     "workload": {
+      "value": {
+       "workloadType": "consistent",
+       "data": "1"
+      }
+     },
+     "instanceType": {
+      "value": "t3.medium"
+     },
+     "pricingStrategy": {
+      "value": {
+       "selectedOption": "on-demand",
+       "utilizationValue": "100",
+       "utilizationUnit": "%Utilized/Month"
+      }
+     },
+     "storageType": {
+      "value": "Storage General Purpose gp3 GB Mo"
+     },
+     "storageAmount": {
+      "value": "30",
+      "unit": "gb|NA"
+     },
+     "snapshotFrequency": {
+      "value": "0"
+     },
+     "detailedMonitoringCheckbox": {
+      "value": false
+     },
+     "ec2AdvancedPricingMetrics": {
+      "value": 1
+     },
+     "dataTransferForEC2": {
+      "value": [
+       {
+        "entryType": "INTRA_REGION",
+        "value": "1",
+        "unit": "gb_month"
+       },
+       {
+        "entryType": "OUTBOUND",
+        "value": "60",
+        "unit": "tb_month",
+        "toRegion": "External"
+       }
+      ]
+     },
+     "aditionalCost": {
+      "value": "0"
+     },
+     "gp3Iops": {
+      "value": "3000"
+     },
+     "gp3Throughput": {
+      "value": "125",
+      "unit": "mbps"
+     }
+    },
+    "serviceCode": "ec2Enhancement",
+    "region": "us-east-1",
+    "estimateFor": "template",
+    "version": "0.0.68",
+    "description": null,
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon EC2",
+    "regionName": "US East (N. Virginia)",
+    "configSummary": ""
+   },
+   "calculator": {
+    "serviceCost": {
+     "monthly": 5152.79,
+     "upfront": 0
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   }
+  },
+  {
+   "id": "amazonAuroraMySQLCompatible-ipm01-f981da48",
+   "service": {
+    "calculationComponents": {
+     "edition": {
+      "value": "auroraStandard"
+     },
+     "createRDSProxy": {
+      "value": "1"
+     },
+     "storageAmount": {
+      "value": "0",
+      "unit": "gb|NA"
+     },
+     "totalReads_BaseIO": {
+      "value": "1",
+      "unit": "perSecond"
+     },
+     "totalWrites_PeakIO": {
+      "value": "1",
+      "unit": "perSecond"
+     },
+     "durationPeakWriteId": {
+      "value": "1",
+      "unit": "perMonth"
+     },
+     "DatabaseInsightsSelected": {
+      "value": "1"
+     },
+     "retentionPeriod": {
+      "value": "0"
+     },
+     "addRDSExtendedSupport": {
+      "value": "1"
+     },
+     "numberOfHoursOnES": {
+      "value": "0",
+      "unit": "perMonth"
+     },
+     "additionalBackupStorage": {
+      "value": "0",
+      "unit": "gb|NA"
+     },
+     "snapshotExport": {
+      "value": "0",
+      "unit": "perMonth"
+     },
+     "averageStatements": {
+      "value": "100",
+      "unit": "perSecond"
+     },
+     "changeRecordsPerStatement": {
+      "value": "0.38"
+     },
+     "targetBacktrackDuration": {
+      "value": "0",
+      "unit": "hour"
+     },
+     "columnFormIPM": {
+      "value": [
+       {
+        "Number of Nodes": {
+         "value": "1"
+        },
+        "Instance Type": {
+         "value": "db.r6i.large"
+        },
+        "undefined": {
+         "value": {
+          "unit": "300",
+          "selectedId": "Hours/Month"
+         }
+        },
+        "Instance Family": {
+         "value": "Memory optimized"
+        },
+        "TermType": {
+         "value": "OnDemand"
+        }
+       }
+      ]
+     },
+     "columnFormIPMIOOptimized": {
+      "value": [
+       {
+        "Number of Nodes": {
+         "value": "1"
+        },
+        "Instance Type": {
+         "value": "db.r6i.8xlarge"
+        },
+        "undefined": {
+         "value": {
+          "unit": "50",
+          "selectedId": "%Utilized/Month"
+         }
+        },
+        "Instance Family": {
+         "value": "Memory optimized"
+        },
+        "TermType": {
+         "value": "OnDemand"
+        }
+       }
+      ]
+     }
+    },
+    "serviceCode": "amazonAuroraMySQLCompatible",
+    "region": "eu-west-1",
+    "estimateFor": "auroraMySQLCompatible",
+    "version": "0.0.176",
+    "description": null,
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon Aurora MySQL-Compatible",
+    "regionName": "Europe (Ireland)",
+    "configSummary": ""
+   },
+   "calculator": {
+    "serviceCost": {
+     "monthly": 761.76,
+     "upfront": 0
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   }
+  },
+  {
+   "id": "amazonDocumentDB-ipm03-b92b0ad3",
+   "service": {
+    "calculationComponents": {
+     "edition": {
+      "value": "docdbStandard"
+     },
+     "sizeForStorage": {
+      "value": "0",
+      "unit": "gb|NA"
+     },
+     "IORequests": {
+      "value": "0",
+      "unit": "millionPerMonth"
+     },
+     "sizeForBackupStorage": {
+      "value": "0",
+      "unit": "gb|NA"
+     },
+     "NumberofShards": {
+      "value": "0"
+     },
+     "Numberofvcpus": {
+      "value": "2"
+     },
+     "NumberofNodes": {
+      "value": "2"
+     },
+     "sizeForElasticStorage": {
+      "value": "0",
+      "unit": "gb|NA"
+     },
+     "columnFormIPM": {
+      "value": [
+       {
+        "Quantity": {
+         "value": "3"
+        },
+        "Instance Type": {
+         "value": "db.r6g.large"
+        },
+        "undefined": {
+         "value": {
+          "unit": "50",
+          "selectedId": "%Utilized/Month"
+         }
+        },
+        "TermType": {
+         "value": "OnDemand"
+        }
+       }
+      ]
+     },
+     "columnFormIPMIOOptimized": {
+      "value": [
+       {
+        "Quantity": {
+         "value": "1"
+        },
+        "Instance Type": {
+         "value": "db.r4.8xlarge"
+        },
+        "undefined": {
+         "value": {
+          "unit": "300",
+          "selectedId": "Hours/Month"
+         }
+        },
+        "TermType": {
+         "value": "OnDemand"
+        }
+       }
+      ]
+     }
+    },
+    "serviceCode": "amazonDocumentDB",
+    "region": "us-east-1",
+    "estimateFor": "documentDB",
+    "version": "0.0.54",
+    "description": null,
+    "serviceCost": {
+     "monthly": 0.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon DocumentDB (with MongoDB compatibility)",
+    "regionName": "US East (N. Virginia)",
+    "configSummary": ""
+   },
+   "calculator": {
+    "serviceCost": {
+     "monthly": 288.15,
+     "upfront": 0
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   }
+  },
+  {
+   "id": "ec2Enhancement-0002-7636ec7e",
+   "service": {
+    "calculationComponents": {
+     "tenancy": {
+      "value": "shared"
+     },
+     "selectedOS": {
+      "value": "linux"
+     },
+     "workloadSelection": {
+      "value": "consistent"
+     },
+     "workload": {
+      "value": {
+       "workloadType": "consistent",
+       "data": "10"
+      }
+     },
+     "instanceType": {
+      "value": "c7a.12xlarge"
+     },
+     "pricingStrategy": {
+      "value": {
+       "selectedOption": "compute-savings",
+       "term": "3 Year",
+       "upfrontPayment": "None",
+       "model": "computeSavings"
+      }
+     },
+     "detailedMonitoringCheckbox": {
+      "value": false
+     },
+     "ec2AdvancedPricingMetrics": {
+      "value": 2
+     },
+     "dataTransferForEC2": {
+      "value": []
+     },
+     "aditionalCost": {
+      "value": "0"
+     },
+     "snapshotFrequency": {
+      "value": "0"
+     },
+     "snapshotAmount": {
+      "value": "1",
+      "unit": "gb|NA"
+     },
+     "storageAmount": {
+      "value": "100",
+      "unit": "gb|NA"
+     },
+     "storageType": {
+      "value": "Storage General Purpose gp3 GB Mo"
+     },
+     "gp3Iops": {
+      "value": "6000"
+     },
+     "gp3Throughput": {
+      "value": "125",
+      "unit": "mbps"
+     }
+    },
+    "serviceCode": "ec2Enhancement",
+    "region": "eu-west-1",
+    "estimateFor": "template",
+    "version": "0.0.68",
+    "description": "ec2 case 2",
+    "serviceCost": {
+     "monthly": 1.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon EC2",
+    "regionName": "Europe (Ireland)",
+    "configSummary": ""
+   },
+   "calculator": {
+    "serviceCost": {
+     "monthly": 10333.86,
+     "upfront": 0
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   }
+  },
+  {
+   "id": "ec2Enhancement-0112-54bf8b70",
+   "service": {
+    "calculationComponents": {
+     "tenancy": {
+      "value": "shared"
+     },
+     "selectedOS": {
+      "value": "linux"
+     },
+     "workloadSelection": {
+      "value": "weekly"
+     },
+     "workload": {
+      "value": {
+       "workloadType": "weekly",
+       "data": {
+        "baseline": {
+         "value": "1"
+        },
+        "peak": {
+         "value": "8"
+        },
+        "days": {
+         "value": "1"
+        },
+        "hours": {
+         "value": "0"
+        },
+        "minutes": {
+         "value": "0"
+        }
+       }
+      }
+     },
+     "instanceType": {
+      "value": "r7i.12xlarge"
+     },
+     "pricingStrategy": {
+      "value": {
+       "selectedOption": "spot",
+       "spotDiscountPercentage": "0"
+      }
+     },
+     "detailedMonitoringCheckbox": {
+      "value": true
+     },
+     "ec2AdvancedPricingMetrics": {
+      "value": 2
+     },
+     "dataTransferForEC2": {
+      "value": []
+     },
+     "aditionalCost": {
+      "value": "0"
+     },
+     "snapshotFrequency": {
+      "value": "30.42"
+     },
+     "snapshotAmount": {
+      "value": "10",
+      "unit": "gb|NA"
+     },
+     "storageAmount": {
+      "value": "100",
+      "unit": "gb|NA"
+     },
+     "storageType": {
+      "value": "Storage Provisioned IOPS GB Mo"
+     },
+     "iops": {
+      "value": "1000"
+     }
+    },
+    "serviceCode": "ec2Enhancement",
+    "region": "sa-east-1",
+    "estimateFor": "template",
+    "version": "0.0.68",
+    "description": "ec2 case 112",
+    "serviceCost": {
+     "monthly": 1.0,
+     "upfront": 0.0
+    },
+    "serviceName": "Amazon EC2",
+    "regionName": "South America (Sao Paulo)",
+    "configSummary": ""
+   },
+   "calculator": {
+    "serviceCost": {
+     "monthly": 7663.28,
+     "upfront": 0
+    },
+    "status": "priceUpdated",
+    "subServices": []
+   }
+  }
+ ]
+}

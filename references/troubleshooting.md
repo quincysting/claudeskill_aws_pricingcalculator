@@ -9,9 +9,43 @@ these before saving.
 estimate" recomputes each service from `calculationComponents`, and services
 whose saved cost was off get a **"Cost updated"** badge.
 
-**Fix:** SKILL.md Step 5. Load the estimate in the browser before saving
-(`calc_build.py --js`), read the calculator's numbers back
-(`scripts/browser_readback.js`), copy them into `monthlyCost`, rebuild, then save.
+**Fix:** SKILL.md Steps 5-6: `calc_price.py estimate.json -o priced.json`, then
+`calc_save.py estimate.json --costs priced.json`. It refuses to publish a service
+`calc_price.py` couldn't price unless you pass `--allow-unpriced`, and after saving it
+re-prices the stored copy: "Calculator check: all N service(s) open at the saved cost".
+
+## calc_price.py says "unsupported"
+
+The service uses something the engine doesn't port: EC2 **Dedicated Instances**
+(tenancy `dedicated`: the calculator charges one per-region fee across all of them and
+moves it between services in estimate order) or the **Windows workloads** calculator
+(`windowsWorkloads`). It is never priced with a guess, and `calc_save.py` won't publish it
+without `--allow-unpriced`. Options: Shared instances or Dedicated Hosts (tenancy `host`,
+supported) if that is what the design means; plain EC2 + EBS instead of the Windows
+workloads calculator; or, if a browser tool is allowed, read the cost with
+`browser_readback.js` (sections below) and say in the report which numbers came from it.
+
+## calc_save.py says "Not uploading: the link would not open at these costs"
+
+The live re-price of the estimate about to be uploaded disagrees with its costs. Usual
+causes: `priced.json` came from an older build of the spec, the services were reordered or
+moved between groups after pricing, or `calc_price.py` ran against a `CALC_SNAPSHOT` and AWS
+has changed prices since. Re-run `calc_price.py estimate.json -o priced.json` (without the
+snapshot) and save again. "would not load this estimate" names the services that make
+calculator.aws drop the whole estimate, and how to avoid it.
+
+## calc_price.py and the calculator disagree
+
+Run `python tests/check_conformance.py`. Exit 1 (a recorded case differs with unchanged
+inputs) is an engine bug: report the case. Exit 3 means AWS changed price or definition
+files since the cases were captured. For one estimate, compare `priced.json` `inputs`
+hashes between runs: different hashes, different prices.
+
+## "CALC_OFFLINE is set and ... is not in the snapshot"
+
+The snapshot folder lacks a file this estimate needs (a new service or region). Run once
+without `CALC_OFFLINE` (same `CALC_SNAPSHOT`) where the network is allowed, then copy the
+folder again.
 
 ## A service shows $0.00 or a cost far too low
 
