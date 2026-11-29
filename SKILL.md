@@ -210,4 +210,4 @@ build, price, save. Saved estimates are immutable, so this produces a new URL.
 | `references/troubleshooting.md` | Symptom → cause → fix |
 | `references/api_endpoints.md` | Endpoints, payload shapes, hosts to allow through a proxy |
 | `docs/determinism.md` | Loop analysis, how the engine is verified, what it doesn't cover |
-| `docs/coverage.md` | Frequently used services: how many live-verified cases each has; what is refused |
+| `docs/coverage.md` | Every calculator.aws service with its live-verified case count and status; what is refused |

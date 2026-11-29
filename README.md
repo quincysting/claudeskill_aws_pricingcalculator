@@ -49,7 +49,7 @@ You don't need a browser, browser extension or browser MCP server. The scripts n
 
 ## Coverage
 
-All active calculator services (430+) go through the same engine. [docs/coverage.md](docs/coverage.md) lists 66 commonly used services and how many live-verified cases each one has.
+calculator.aws offers 435 services you can add to an estimate. 429 of them have live-verified cases, 5 are menus whose services are all verified, and one (the Windows workloads calculator) is refused. [docs/coverage.md](docs/coverage.md) lists every one with its case count and regions, starting with the 66 most used. A service that isn't in calculator.aws can't be priced by this skill either.
 
 The engine refuses these and gives the reason:
 
@@ -124,6 +124,7 @@ python tests/test_determinism.py    # offline: recorded snapshot replays the cal
                                     #   separate processes, shuffled order give byte-identical output
 python tests/check_conformance.py   # network: 3,811 cases the live calculator priced, must match to the cent
 python tests/check_formats.py       # network: re-validate documented formats
+python tests/gen_coverage.py --check  # network: docs/coverage.md matches the cases and the live service list
 ```
 (or `pytest tests/` for the offline ones)
 
