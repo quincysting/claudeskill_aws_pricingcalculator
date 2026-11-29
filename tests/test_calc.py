@@ -372,6 +372,25 @@ def test_save_body_that_is_not_json_is_returned_unparsed():
     assert unwrap_body({"body": '{"savedKey": "ab"}'}) == {"savedKey": "ab"}
 
 
+def test_save_accepts_201_and_rejects_errors():
+    import calc_save
+    real = calc_save.curl_post
+    created = {"statusCode": 201, "body": '{"message":"The file name is ' + "a" * 40 + '","savedKey":"' + "a" * 40 + '"}'}
+    try:  # the response calculator.aws returned on 2026-11-29
+        calc_save.curl_post = lambda url, data, **kw: created
+        assert calc_save.save_estimate({})["url"].endswith("id=" + "a" * 40)
+        for bad in ({"statusCode": 500, "body": "Internal server error"},
+                    {"statusCode": 400, "body": '{"savedKey": "' + "a" * 40 + '"}'}):
+            calc_save.curl_post = lambda url, data, bad=bad, **kw: bad
+            try:
+                calc_save.save_estimate({})
+                raise AssertionError(f"accepted {bad}")
+            except RuntimeError:
+                pass
+    finally:
+        calc_save.curl_post = real
+
+
 if __name__ == "__main__":
     setup_module()
     try:

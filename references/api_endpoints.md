@@ -89,7 +89,8 @@ someone clicks Share.
 Request headers: `Content-Type: application/json`, `Origin:
 https://calculator.aws`, `Referer: https://calculator.aws/`. Body: the estimate.
 
-Response: `{"statusCode": 200, "body": "{\"savedKey\": \"<40 hex>\"}"}`.
+Response: `{"statusCode": 201, "body": "{\"message\": \"...\", \"savedKey\": \"<40 hex>\"}"}`
+(200 before 2026-11; `calc_save.py` accepts any 2xx with a `savedKey`).
 `body` is a JSON string. Saved estimates are public to anyone with the key,
 immutable, and (as of 2026-11) do not expire.
 

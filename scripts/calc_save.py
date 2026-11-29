@@ -164,7 +164,7 @@ def save_estimate(estimate: dict) -> dict:
     body = unwrap_body(resp)
     key = body.get("savedKey") if isinstance(body, dict) else None
     status = resp.get("statusCode", 200) if isinstance(resp, dict) else 200
-    if not key or str(status) != "200":
+    if not key or not str(status).startswith("2"):  # 201 Created since 2026-11
         raise RuntimeError(f"Save API returned no savedKey: {json.dumps(resp)[:500]}")
     key = parse_estimate_key(key)
     return {"savedKey": key, "url": CALCULATOR_URL.format(key=key)}
