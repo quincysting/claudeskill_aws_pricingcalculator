@@ -1,18 +1,18 @@
 # AWS Pricing Calculator Skill
 
-Generate shareable [AWS Pricing Calculator](https://calculator.aws) URLs from architecture descriptions, blog posts, or solution documents. Use them for MAP (Migration Acceleration Program) funding applications, customer proposals, and internal cost reviews.
+Give Claude an architecture description, a blog post or a solution document, and this skill turns it into an [AWS Pricing Calculator](https://calculator.aws) link that anyone can open, check and edit. It was built for MAP (Migration Acceleration Program) funding applications, and it works just as well for customer proposals and internal cost reviews.
 
-**How is this different from the AWS Pricing MCP?** The AWS Pricing MCP looks up unit prices (e.g. "$0.0416/hr for t3.medium"). This skill goes end-to-end. It discovers the calculator's live input schemas, builds and validates the estimate JSON, prices it with the calculator's own math, and saves it to the calculator. The result is a URL stakeholders can open and edit, showing the numbers the calculator itself computes.
+The AWS Pricing MCP tells you what one thing costs, such as $0.0416 an hour for a t3.medium. This skill builds the whole estimate. It looks up each service's inputs in the calculator's own definitions, fills them in, checks every value, prices the estimate and saves it as a calculator link.
 
-You don't need a browser. `calc_price.py` is a port of the calculator's recompute engine, the code behind "Update estimate". It reads the same public definition and price files calculator.aws loads, so it works where browser extensions and browser MCP servers aren't allowed. It fetches prices from AWS's public price files on every run, so when AWS changes a price, the skill and the calculator pick up the change together.
+The pricing code is a Python port of what runs when you click "Update estimate" in the calculator. It reads the same public price files calculator.aws uses and downloads them fresh on every run, so when AWS changes a price, the skill and the calculator change together. Open a saved link, click "Update estimate", and the calculator arrives at the same numbers.
 
-The engine matched the live calculator to the cent on all 3,811 recorded cases: 3,806 priced services (429 service codes, 6 regions) and 5 whole estimates that the calculator refuses to load. The services include 390 EC2 cases (On-Demand, Savings Plans, Reserved, Spot, Dedicated Hosts), 353 table-input cases (RDS, Aurora, OpenSearch, MSK, ...) and 160 data transfer cases. The same input always gives byte-identical output. Per-service counts are in [docs/coverage.md](docs/coverage.md), and the method and evidence in [docs/determinism.md](docs/determinism.md).
+On 3,811 recorded cases the skill matched the live calculator to the cent. They cover 3,806 priced services (429 service codes in 6 regions) and 5 whole estimates the calculator refuses to load. Among the services are 390 EC2 cases (On-Demand, Savings Plans, Reserved, Spot, Dedicated Hosts), 353 services with table inputs (RDS, Aurora, OpenSearch, MSK and others) and 160 data transfer cases. Run it twice on the same input and you get the same output, byte for byte. [docs/coverage.md](docs/coverage.md) has the per-service counts, and [docs/determinism.md](docs/determinism.md) explains how it was checked.
 
-Right before uploading, `calc_save.py` re-prices the exact estimate against the prices AWS serves at that moment. It refuses to upload if any service would open at a different cost, or if the calculator would fail to load the estimate. After saving, it reads the stored copy back and prices it again. Every link comes with an audit record that lists the engine version, the SHA-256 and publication date of each price file, and the cost of each service.
+Just before saving, `calc_save.py` prices the estimate again with the prices AWS publishes at that moment. If any service would open at a different cost, or the calculator couldn't load the estimate, it stops and uploads nothing. After saving, it downloads the stored copy and prices that too. Each link comes with an audit record: the engine version, the SHA-256 and publication date of every price file, and the cost of each service.
 
 ## How it works
 
-![Workflow: Claude writes a spec, builds and validates it against the calculator's live schemas, prices it with the calculator's own math on AWS's live price files, checks the prices again before saving, saves a shareable link, then reads the stored copy back and re-prices it](docs/workflow-v3.png)
+![Workflow: Claude writes a spec, builds and validates it against the calculator's live schemas, prices it with the calculator's own math on AWS's live price files, checks the prices again before saving, saves a shareable link, then reads the stored copy back and re-prices it](docs/workflow-v4.png)
 
 Diagram source: [`docs/workflow.html`](docs/workflow.html).
 
@@ -36,7 +36,7 @@ git clone https://github.com/quincysting/claudeskill_aws_pricingcalculator ~/.cl
 | curl | scripts | all HTTP goes through curl |
 | [AWS Pricing MCP Server](https://github.com/awslabs/mcp/tree/main/src/aws-pricing-mcp-server) | optional | a sanity check of your own expected cost; never used for the saved numbers |
 
-You don't need a browser, browser extension or browser MCP server. The scripts need network access to the calculator's public CloudFront hosts (listed in [docs/determinism.md](docs/determinism.md#enterprise-notes)). For offline pricing, use a recorded snapshot.
+Nothing else is needed. The scripts reach the calculator's public CloudFront hosts (listed in [docs/determinism.md](docs/determinism.md#enterprise-notes)), or a recorded snapshot when you need to price offline.
 
 ## What it does
 
@@ -101,7 +101,7 @@ python calc_discover.py --list database                          # find service 
 python calc_discover.py amazonElasticBlockStore                  # inputs, ids, units
 python calc_discover.py amazonElasticBlockStore --skeleton spec.json
 python calc_build.py spec.json -o estimate.json                  # build + validate
-python calc_price.py estimate.json -o priced.json                # the calculator's own costs, no browser
+python calc_price.py estimate.json -o priced.json                # the calculator's own costs
 python calc_save.py estimate.json --costs priced.json            # live check, save, read back, audit record
 python calc_fetch.py "https://calculator.aws/#/estimate?id=..." --spec spec.json   # edit an existing one
 ```
